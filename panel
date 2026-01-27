@@ -1,15 +1,14 @@
-#/bin/bash
+#!/bin/bash
 
+while true; do
 clear
 
-# Colors
-RED='\033[0;31m'
-GRN='\033[0;32m'
-CYN='\033[0;36m'
-YEL='\033[1;33m'
-NC='\033[0m' # No Color
-
-echo -e "${YEL}"
+echo -e "\e[36m"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "🚀 HvmPanel MANAGER"
+echo "Made by Zojo"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
 cat << "EOF"
 ████████╗██████╗ ██╗███████╗███████╗██████╗ 
 ╚══██╔══╝██╔══██╗██║╚══███╔╝██╔════╝██╔══██╗
@@ -19,20 +18,32 @@ cat << "EOF"
    ╚═╝   ╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
 EOF
 
-echo -e "${YEL}Installing Git${NC}"
-apt update
-sudo apt install git -y
+echo ""
+echo "1) Install HvmPanel"
+echo "2) Start HvmPanel"
+echo "3) Exit"
+echo ""
+read -p "Select option [1-3]: " opt
 
-echo -e "${CYN}📁 Cloning Files${NC}"
-git clone https://github.com/DreamHost2ws/Vpanel3.1.git
-
-echo -e "${CYN}📝 Installing Pip${NC}"
-sudo apt install python3-pip -y
-cd Vpanel3.1
-pip3 install flask flask-socketio flask_login docker paramiko python-dotenv psutil flask-limiter ecdsa
-
-echo -e "${RED}✅ Starting Panel${NC}"
-python3 hvm.py
-
-echo -e "${CYN}Your Panel Has Been Ready✅${NC}"
-echo -e "${CYN} 👀 Watch Your Panel At {RED}[your-domain.net] ${NC}"
+case $opt in
+  1)
+    sudo apt update
+    sudo apt install git -y
+    git clone https://github.com/DreamHost2ws/Vpanel3.1.git
+    sudo apt install python3-pip -y
+    cd Vpanel3.1
+    pip3 install flask flask-socketio flask_login docker paramiko python-dotenv psutil flask-limiter ecdsa
+    python3 hvm.py
+    ;;
+  2)
+    python3 hvm.py
+    ;;
+  3)
+    exit 0
+    ;;
+  *)
+    echo "❌ Invalid Option"
+    sleep 1
+    ;;
+esac
+done
